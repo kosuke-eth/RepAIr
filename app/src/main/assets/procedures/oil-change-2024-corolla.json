@@ -1,0 +1,334 @@
+{
+  "id": "oil-change-2024-corolla",
+  "vehicleModel": "Toyota Corolla 2024",
+  "procedureType": "OIL_CHANGE",
+  "title": "エンジンオイル交換",
+  "estimatedMinutes": 30,
+  "requiredTools": [
+    "14mmソケットレンチ",
+    "オイルフィルターレンチ",
+    "ドレンパン",
+    "じょうご",
+    "ウエス"
+  ],
+  "safetyRules": [
+    {
+      "ruleId": "hot-engine",
+      "severity": "DANGER",
+      "condition": "エンジン稼働直後",
+      "alertMessage": "高温注意！エンジンが冷えるまで30分待ってください。火傷の危険があります。",
+      "appliesToSteps": [1, 2, 3],
+      "isProhibition": false
+    },
+    {
+      "ruleId": "jack-stand",
+      "severity": "WARNING",
+      "condition": "車両リフトアップ時",
+      "alertMessage": "必ずジャッキスタンドを使用してください。ジャッキのみでの作業は絶対に行わないでください。",
+      "appliesToSteps": [1],
+      "isProhibition": false
+    },
+    {
+      "ruleId": "oil-disposal",
+      "severity": "CAUTION",
+      "condition": "オイル排出時",
+      "alertMessage": "使用済みオイルは適切に処分してください。地面への廃棄は法律で禁止されています。",
+      "appliesToSteps": [3, 4],
+      "isProhibition": false
+    },
+    {
+      "ruleId": "no-overtorque",
+      "severity": "WARNING",
+      "condition": "ドレンボルト締め付け時",
+      "alertMessage": "ドレンボルトの締めすぎに注意。オイルパンのネジ山を破損する恐れがあります。",
+      "appliesToSteps": [5],
+      "isProhibition": false
+    }
+  ],
+  "steps": [
+    {
+      "stepNumber": 1,
+      "stepType": "DISASSEMBLY",
+      "instruction": "車両をジャッキアップし、ジャッキスタンドで固定する",
+      "detailedInstruction": "車両前方のジャッキポイントにフロアジャッキをセットし、車両を持ち上げます。その後、左右のジャッキポイントにジャッキスタンドを設置して車両を固定します。ジャッキを降ろし、車両がスタンドに安定していることを確認してください。",
+      "cautions": [
+        "平坦な場所で作業すること",
+        "パーキングブレーキを確実にかけること",
+        "ジャッキスタンドを必ず使用すること"
+      ],
+      "dangerLevel": "WARNING",
+      "overlayAnchors": [
+        {
+          "anchorId": "jack-point-front",
+          "anchorType": "HIGHLIGHT_CIRCLE",
+          "relativePosition": {"x": 0.0, "y": -0.3, "z": 0.8},
+          "color": "ORANGE",
+          "label": "フロントジャッキポイント",
+          "animationType": "PULSE"
+        },
+        {
+          "anchorId": "jack-stand-left",
+          "anchorType": "ARROW",
+          "relativePosition": {"x": -0.5, "y": -0.3, "z": 0.5},
+          "color": "ORANGE",
+          "label": "左スタンド位置",
+          "animationType": "NONE"
+        },
+        {
+          "anchorId": "jack-stand-right",
+          "anchorType": "ARROW",
+          "relativePosition": {"x": 0.5, "y": -0.3, "z": 0.5},
+          "color": "ORANGE",
+          "label": "右スタンド位置",
+          "animationType": "NONE"
+        }
+      ],
+      "mediaAssets": [
+        {
+          "assetId": "jack-point-diagram",
+          "type": "IMAGE",
+          "localPath": "images/oil-change/jack-points.png",
+          "description": "ジャッキポイント位置図"
+        }
+      ],
+      "completionCheck": {
+        "checkType": "VISUAL_CONFIRM",
+        "description": "車両がジャッキスタンドに安定して載っていることを確認してください",
+        "requiresExplicitConfirmation": true
+      }
+    },
+    {
+      "stepNumber": 2,
+      "stepType": "DISASSEMBLY",
+      "instruction": "アンダーカバーを取り外す",
+      "detailedInstruction": "車両下部のアンダーカバーを固定している10mmボルト（4本）を外し、カバーを取り外します。ボルトは紛失しないよう、まとめて置いてください。",
+      "cautions": [
+        "ボルトを紛失しないよう注意"
+      ],
+      "dangerLevel": "NONE",
+      "overlayAnchors": [
+        {
+          "anchorId": "undercover-bolt-1",
+          "anchorType": "HIGHLIGHT_CIRCLE",
+          "relativePosition": {"x": -0.2, "y": -0.35, "z": 0.6},
+          "color": "ORANGE",
+          "label": "10mmボルト",
+          "animationType": "PULSE"
+        },
+        {
+          "anchorId": "undercover-bolt-2",
+          "anchorType": "HIGHLIGHT_CIRCLE",
+          "relativePosition": {"x": 0.2, "y": -0.35, "z": 0.6},
+          "color": "ORANGE",
+          "label": "10mmボルト",
+          "animationType": "PULSE"
+        },
+        {
+          "anchorId": "undercover-bolt-3",
+          "anchorType": "HIGHLIGHT_CIRCLE",
+          "relativePosition": {"x": -0.2, "y": -0.35, "z": 0.3},
+          "color": "ORANGE",
+          "label": "10mmボルト",
+          "animationType": "PULSE"
+        },
+        {
+          "anchorId": "undercover-bolt-4",
+          "anchorType": "HIGHLIGHT_CIRCLE",
+          "relativePosition": {"x": 0.2, "y": -0.35, "z": 0.3},
+          "color": "ORANGE",
+          "label": "10mmボルト",
+          "animationType": "PULSE"
+        }
+      ],
+      "mediaAssets": []
+    },
+    {
+      "stepNumber": 3,
+      "stepType": "PART_REMOVAL",
+      "instruction": "ドレンボルトを外し、エンジンオイルを排出する",
+      "detailedInstruction": "ドレンパンをオイルパンの下に設置します。14mmソケットレンチでドレンボルトを反時計回りに回して外します。オイルが勢いよく出るので、手や腕にかからないよう注意してください。完全に排出されるまで10〜15分待ちます。",
+      "cautions": [
+        "熱いオイルに注意",
+        "ドレンパンを確実にセットすること",
+        "ドレンボルトのガスケットを確認"
+      ],
+      "torqueSpec": null,
+      "dangerLevel": "CAUTION",
+      "overlayAnchors": [
+        {
+          "anchorId": "drain-bolt",
+          "anchorType": "HIGHLIGHT_CIRCLE",
+          "relativePosition": {"x": 0.0, "y": -0.35, "z": 0.45},
+          "color": "ORANGE",
+          "label": "14mmドレンボルト",
+          "animationType": "PULSE"
+        },
+        {
+          "anchorId": "drain-pan-position",
+          "anchorType": "AREA_OUTLINE",
+          "relativePosition": {"x": 0.0, "y": -0.5, "z": 0.45},
+          "color": "WHITE",
+          "label": "ドレンパン設置位置",
+          "animationType": "NONE"
+        }
+      ],
+      "mediaAssets": [
+        {
+          "assetId": "drain-bolt-location",
+          "type": "IMAGE",
+          "localPath": "images/oil-change/drain-bolt.png",
+          "description": "ドレンボルト位置"
+        }
+      ],
+      "partRemovalOrder": 1
+    },
+    {
+      "stepNumber": 4,
+      "stepType": "REPLACEMENT",
+      "instruction": "オイルフィルターを交換する",
+      "detailedInstruction": "オイルフィルターレンチを使用して、古いオイルフィルターを反時計回りに回して取り外します。新しいフィルターのOリングに新しいオイルを薄く塗り、手で締め付けます。Oリング接触後、3/4回転追加で締めます。",
+      "cautions": [
+        "フィルターからオイルが垂れるのでドレンパンを下に置くこと",
+        "新しいフィルターのOリングにオイルを塗ること",
+        "フィルターは手で締める（工具で締めすぎない）"
+      ],
+      "dangerLevel": "NONE",
+      "overlayAnchors": [
+        {
+          "anchorId": "oil-filter",
+          "anchorType": "HIGHLIGHT_CIRCLE",
+          "relativePosition": {"x": 0.15, "y": -0.2, "z": 0.5},
+          "color": "ORANGE",
+          "label": "オイルフィルター",
+          "animationType": "PULSE"
+        },
+        {
+          "anchorId": "filter-direction",
+          "anchorType": "ARROW",
+          "relativePosition": {"x": 0.15, "y": -0.15, "z": 0.5},
+          "color": "WHITE",
+          "label": "反時計回りに回す",
+          "animationType": "ROTATE_ARROW"
+        }
+      ],
+      "mediaAssets": [
+        {
+          "assetId": "filter-replacement",
+          "type": "IMAGE",
+          "localPath": "images/oil-change/oil-filter.png",
+          "description": "オイルフィルター交換手順"
+        }
+      ],
+      "partRemovalOrder": 2
+    },
+    {
+      "stepNumber": 5,
+      "stepType": "FASTENING",
+      "instruction": "ドレンボルトを新しいガスケットで締め付ける",
+      "detailedInstruction": "ドレンボルトに新しいガスケット（ワッシャー）を取り付け、手で回してネジ山に沿わせてから、トルクレンチで規定トルク（39 N·m）で締め付けます。",
+      "cautions": [
+        "ガスケットは必ず新品を使用",
+        "最初は必ず手で回してネジ山を合わせること",
+        "規定トルクを守ること"
+      ],
+      "torqueSpec": {
+        "valueNm": 39.0,
+        "toleranceNm": 5.0,
+        "direction": "CLOCKWISE",
+        "angularInstruction": "時計回りに規定トルクまで締め付ける"
+      },
+      "dangerLevel": "CAUTION",
+      "overlayAnchors": [
+        {
+          "anchorId": "drain-bolt-install",
+          "anchorType": "HIGHLIGHT_CIRCLE",
+          "relativePosition": {"x": 0.0, "y": -0.35, "z": 0.45},
+          "color": "ORANGE",
+          "label": "ドレンボルト 39N·m",
+          "animationType": "PULSE"
+        }
+      ],
+      "mediaAssets": [],
+      "completionCheck": {
+        "checkType": "TORQUE_CONFIRM",
+        "description": "ドレンボルトが39 N·m（±5 N·m）で締め付けられていることを確認してください",
+        "requiresExplicitConfirmation": true
+      }
+    },
+    {
+      "stepNumber": 6,
+      "stepType": "REASSEMBLY",
+      "instruction": "アンダーカバーを取り付ける",
+      "detailedInstruction": "先ほど外したアンダーカバーを元の位置に戻し、10mmボルト4本で固定します。",
+      "cautions": [],
+      "dangerLevel": "NONE",
+      "overlayAnchors": [
+        {
+          "anchorId": "undercover-reinstall",
+          "anchorType": "AREA_OUTLINE",
+          "relativePosition": {"x": 0.0, "y": -0.35, "z": 0.45},
+          "color": "WHITE",
+          "label": "アンダーカバー取付位置",
+          "animationType": "NONE"
+        }
+      ],
+      "mediaAssets": []
+    },
+    {
+      "stepNumber": 7,
+      "stepType": "LUBRICATION",
+      "instruction": "新しいエンジンオイルを注入する",
+      "detailedInstruction": "オイルフィラーキャップを開け、じょうごを使って規定量（4.2L）の新しいエンジンオイルを注入します。オイルの種類は0W-20を使用してください。",
+      "cautions": [
+        "オイルの種類と量を確認すること",
+        "こぼさないようじょうごを使用すること"
+      ],
+      "dangerLevel": "NONE",
+      "overlayAnchors": [
+        {
+          "anchorId": "oil-filler-cap",
+          "anchorType": "HIGHLIGHT_CIRCLE",
+          "relativePosition": {"x": -0.1, "y": 0.2, "z": 0.3},
+          "color": "ORANGE",
+          "label": "オイルフィラーキャップ",
+          "animationType": "PULSE"
+        }
+      ],
+      "mediaAssets": [
+        {
+          "assetId": "oil-filler-location",
+          "type": "IMAGE",
+          "localPath": "images/oil-change/filler-cap.png",
+          "description": "オイルフィラーキャップ位置"
+        }
+      ]
+    },
+    {
+      "stepNumber": 8,
+      "stepType": "VERIFICATION",
+      "instruction": "オイルレベルを確認し、漏れがないか点検する",
+      "detailedInstruction": "オイルフィラーキャップを閉め、エンジンを約1分間アイドリングさせます。エンジンを止めて5分待ち、オイルレベルゲージでオイル量を確認します。車両下部にオイル漏れがないかも確認してください。",
+      "cautions": [
+        "オイルレベルがFとLの間にあることを確認",
+        "漏れがあった場合はドレンボルトとフィルターの締め付けを確認"
+      ],
+      "dangerLevel": "NONE",
+      "overlayAnchors": [
+        {
+          "anchorId": "oil-dipstick",
+          "anchorType": "HIGHLIGHT_CIRCLE",
+          "relativePosition": {"x": 0.1, "y": 0.15, "z": 0.35},
+          "color": "ORANGE",
+          "label": "オイルレベルゲージ",
+          "animationType": "PULSE"
+        }
+      ],
+      "mediaAssets": [],
+      "completionCheck": {
+        "checkType": "VISUAL_CONFIRM",
+        "description": "オイルレベルが正常範囲内にあり、漏れがないことを確認してください",
+        "requiresExplicitConfirmation": true
+      }
+    }
+  ]
+}

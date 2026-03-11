@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.SmartFixAuto" parent="android:Theme.Material.NoActionBar">
+        <item name="android:colorPrimary">@color/smartfix_primary</item>
+        <item name="android:colorAccent">@color/smartfix_secondary</item>
+        <item name="android:windowBackground">@color/smartfix_background</item>
+    </style>
+</resources>
