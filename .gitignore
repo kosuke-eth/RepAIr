@@ -1,12 +1,23 @@
 # Environment
 .env
+.env.local
+.env.*.local
 
-# Gradle
+# Node.js / Next.js
+node_modules/
+.next/
+out/
+dist/
+coverage/
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Gradle / Android
 .gradle/
 build/
 local.properties
-
-# Kotlin
 .kotlin/
 
 # IDE
